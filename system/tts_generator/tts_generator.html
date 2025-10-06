@@ -1176,6 +1176,7 @@
                         await generateWithoutPlayback(chunks[i], language, characterVoice, RVCVoice, RVCPitch, customFileName);
                     }
                 }
+                exportToMP3();
             }
         } catch (error) {
             console.error("Error in generateTTS:", error);
