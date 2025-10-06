@@ -709,8 +709,9 @@
         <option value="200">200</option>
         <option value="300">300</option>
         <option value="400">400</option>
-        <option value="500" selected>500</option>
+        <option value="500">500</option>
         <option value="600">600</option>
+        <option value="99999999" selected>99999999</option>
     </select>
     <button class="conditional-btn" id="saveAndAnalyzeTTS" style="margin-right: 10px;">Analyze TTS</button>
     <label for="AnalyzeAccuracy">% Accuracy:</label>
@@ -772,7 +773,7 @@
     // Export to WAV function
     async function exportMP3() {
         const fileUrls = ttsList.map(item => item.fileUrl);
-        const splitEvery = parseInt(document.getElementById('splitEvery').value) || 500;
+        const splitEvery = parseInt(document.getElementById('splitEvery').value) || 99999999;
         const progressIndicator = document.getElementById('progressIndicator');
         const progressText = document.getElementById('progressText');
 
@@ -815,7 +816,7 @@
     // Export to MP3 function
     async function exportToMP3() {
         const fileUrls = ttsList.map(item => item.fileUrl);
-        const splitEvery = parseInt(document.getElementById('splitEvery').value) || 500;
+        const splitEvery = parseInt(document.getElementById('splitEvery').value) || 99999999;
         const progressIndicator = document.getElementById('progressIndicator');
         const progressText = document.getElementById('progressText');
 
