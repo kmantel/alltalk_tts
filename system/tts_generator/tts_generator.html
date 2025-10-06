@@ -502,7 +502,7 @@
             margin-top: 15px
         }
 
-        #customFileName {
+        .customFileName {
             width: 130px;
             /* Adjust the width as needed */
             padding: 10px;
@@ -515,7 +515,7 @@
             /* Set the text color */
         }
 
-        .dark-mode #customFileName {
+        .dark-mode .customFileName {
             background-color: #C0C0C0;
             /* Set the background color for dark mode */
             color: #000;
@@ -645,7 +645,12 @@
 
         <div class="setting">
             <label for="customFileName">Custom File Name:</label>
-            <input type="text" id="customFileName" name="customFileName" value="TTS">
+            <input type="text" id="customFileName" name="customFileName" class="customFileName" value="TTS">
+        </div>
+
+        <div class="setting">
+            <label for="customExportFileName">Custom Export File Name:</label>
+            <input type="text" id="customExportFileName" name="customExportFileName" class="customFileName" value="">
         </div>
 
         <div class="setting slider-setting-wrapper">
@@ -770,6 +775,15 @@
     // Create a single instance of Crunker to be used by both functions
     const crunker = new Crunker();
 
+    function getExportFilename(ext, currentBatch) {
+        var customExportFileName = document.getElementById("customExportFileName").value;
+        if (customExportFileName.length == 0) {
+            customExportFileName = `combined_audio_part_${currentBatch}`
+        }
+        customExportFileName = customExportFileName.replace(new RegExp(`\.${ext}$`), '');
+        return `${customExportFileName}.${ext}`
+    }
+
     // Export to WAV function
     async function exportMP3() {
         const fileUrls = ttsList.map(item => item.fileUrl);
@@ -795,7 +809,7 @@
                 const audioBuffers = await crunker.fetchAudio(...batchUrls);
                 const combined = crunker.concatAudio(audioBuffers);
                 const output = crunker.export(combined, "audio/wav");
-                crunker.download(output.blob, `combined_audio_part_${currentBatch}.wav`);
+                crunker.download(output.blob, getExportFilename('wav', currentBatch));
 
                 audioBuffers.length = 0;
                 console.log(`Exported batch ${currentBatch} of ${totalBatches}`);
@@ -870,7 +884,7 @@
                 const url = window.URL.createObjectURL(mp3Blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `combined_audio_part_${currentBatch}.mp3`;
+                a.download = getExportFilename('mp3', currentBatch);
                 a.click();
                 window.URL.revokeObjectURL(url);
 
