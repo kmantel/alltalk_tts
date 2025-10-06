@@ -390,6 +390,7 @@ class tts_class:
         model_file = model_dir.with_suffix(".onnx")
         config_file = model_file.with_suffix(".onnx.json")
         inverted_speed = 1.0 / float(speed)
+        sentence_silence = 0.35
 
         if sys.platform == "win32":
             # Windows: Use piper.exe
@@ -410,6 +411,7 @@ class tts_class:
                 "--config", str(config_file),
                 "--output_file", str(output_file),
                 "--length_scale", str(inverted_speed),
+                "--sentence-silence", str(sentence_silence),
             ]
             if streaming:
                 print(f"[{self.branding}Debug] Streaming enabled") if self.debug_tts else None
@@ -428,6 +430,7 @@ class tts_class:
                 "-c", str(config_file),
                 "-f", str(output_file),
                 "--length-scale", str(inverted_speed),
+                "--sentence-silence", str(sentence_silence),
             ]
             if streaming:
                 print(f"[{self.branding}Debug] Streaming enabled") if self.debug_tts else None
